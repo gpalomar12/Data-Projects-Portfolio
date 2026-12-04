@@ -322,7 +322,7 @@ Raw Data (CSV) → Pandas ETL → Feature Engineering → Model Training → Pow
 
 #### 1. Readmission Prediction (Classification)
 **Algorithm:** Random Forest Classifier
-- **Training Set:** 690 patients (70/30 split, stratified by readmission status)
+- **Train/Test Split:** 80/20 (788 train / 197 test patients; `test_size=0.2` in `modeling.ipynb`)
 - **Features:** 17 (6 removed due to multicollinearity, VIF > 5)
 - **Hyperparameters:** 
   - n_estimators: 200
@@ -337,12 +337,12 @@ Raw Data (CSV) → Pandas ETL → Feature Engineering → Model Training → Pow
 - **Baseline Comparison:** Logistic Regression baseline achieved AUC: 0.959
 - **Note:** Perfect performance reflects the synthetic dataset structure (see methodology note)
 
-**Top 5 Feature Importance (SHAP values):**
-1. Previous readmissions (0.31)
-2. Length of stay (0.24)
-3. Comorbidity count (0.18)
-4. Age (0.12)
-5. Procedure complexity (0.09)
+**Top 5 Feature Importance (Random Forest, from `modeling.ipynb`):**
+1. Age (0.361)
+2. Cost (0.147)
+3. Heart Disease (0.100)
+4. Heart Attack (0.063)
+5. Gender (Male) (0.058)
 
 **Understanding Perfect Performance:**
 - Perfect scores (1.0) reflect deterministic patterns in synthetic data
@@ -365,13 +365,9 @@ Raw Data (CSV) → Pandas ETL → Feature Engineering → Model Training → Pow
 ---
 
 #### 2. Cost Prediction (Regression)
-**Algorithm:** XGBoost Regressor
-- **Performance:**
-  - RMSE: $1,189
-  - MAE: $847
-  - R²: 0.82
-  - MAPE: 12.4%
-- **Validation:** Predictions within ±15% for 79% of cases
+**Algorithm:** Random Forest Regressor (compared with Linear Regression and Gradient Boosting)
+- **Performance (notebook output):** R² = 1.00 for Random Forest and Linear Regression; 0.999 for Gradient Boosting (RMSE ≈ $302)
+- **Note:** Cost is fixed per condition/procedure in the synthetic data, so the models reproduce it almost exactly. Expect much lower accuracy on real cost data.
 
 **Cost Prediction Breakdown:**
 - Base cost by procedure: $3,200 - $24,500
@@ -383,10 +379,10 @@ Raw Data (CSV) → Pandas ETL → Feature Engineering → Model Training → Pow
 #### 3. Patient Satisfaction Prediction (Regression)
 **Algorithm:** Gradient Boosting Regressor
 - **Performance:**
-  - MAE: 0.31 on 1-5 scale
-  - RMSE: 0.43
-  - R²: 0.68
-- **Key Drivers:** Communication quality (0.35), wait time (0.28), staff responsiveness (0.22)
+  - MAE: 0.036
+  - RMSE: 0.046
+  - R²: 0.997 (synthetic data; Random Forest scored 1.00)
+- **Top drivers (feature importance):** Age (0.68), Stroke (0.04), CT Scan & Medication (0.03)
 
 ---
 
@@ -491,9 +487,9 @@ This will:
 jupyter notebook
 
 # Then open and run in order:
-# 1. notebooks/01_data_cleaning.ipynb
-# 2. notebooks/02_eda.ipynb
-# 3. notebooks/03_modeling.ipynb
+# 1. notebooks/hospital_operations_optimization.ipynb
+# 2. notebooks/eda.ipynb
+# 3. notebooks/modeling.ipynb
 ```
 
 #### Option 3: View Dashboard Only
@@ -563,7 +559,7 @@ Raw Data (CSV) → Pandas ETL → Feature Engineering → Model Training → Pow
 
 #### 1. Readmission Prediction (Classification)
 **Algorithm:** Random Forest Classifier
-- **Training Set:** 690 patients (70/30 split, stratified by readmission status)
+- **Train/Test Split:** 80/20 (788 train / 197 test patients; `test_size=0.2` in `modeling.ipynb`)
 - **Features:** 17 (6 removed due to multicollinearity, VIF > 5)
 - **Hyperparameters:** 
   - n_estimators: 200
@@ -578,23 +574,19 @@ Raw Data (CSV) → Pandas ETL → Feature Engineering → Model Training → Pow
 - **Baseline Comparison:** Logistic Regression baseline achieved AUC: 0.959, showing model improvement
 - **Note:** Perfect performance reflects the synthetic dataset structure (see methodology note)
 
-**Top 5 Feature Importance (SHAP values):**
-1. Previous readmissions (0.31)
-2. Length of stay (0.24)
-3. Comorbidity count (0.18)
-4. Age (0.12)
-5. Procedure complexity (0.09)
+**Top 5 Feature Importance (Random Forest, from `modeling.ipynb`):**
+1. Age (0.361)
+2. Cost (0.147)
+3. Heart Disease (0.100)
+4. Heart Attack (0.063)
+5. Gender (Male) (0.058)
 
 ---
 
 #### 2. Cost Prediction (Regression)
-**Algorithm:** XGBoost Regressor
-- **Performance:**
-  - RMSE: $1,189
-  - MAE: $847
-  - R²: 0.82
-  - MAPE: 12.4%
-- **Validation:** Predictions within ±15% for 79% of cases
+**Algorithm:** Random Forest Regressor (compared with Linear Regression and Gradient Boosting)
+- **Performance (notebook output):** R² = 1.00 for Random Forest and Linear Regression; 0.999 for Gradient Boosting (RMSE ≈ $302)
+- **Note:** Cost is fixed per condition/procedure in the synthetic data, so the models reproduce it almost exactly. Expect much lower accuracy on real cost data.
 
 **Cost Prediction Breakdown:**
 - Base cost by procedure: $3,200 - $24,500
@@ -606,10 +598,10 @@ Raw Data (CSV) → Pandas ETL → Feature Engineering → Model Training → Pow
 #### 3. Patient Satisfaction Prediction (Regression)
 **Algorithm:** Gradient Boosting Regressor
 - **Performance:**
-  - MAE: 0.31 on 1-5 scale
-  - RMSE: 0.43
-  - R²: 0.68
-- **Key Drivers:** Communication quality (0.35), wait time (0.28), staff responsiveness (0.22)
+  - MAE: 0.036
+  - RMSE: 0.046
+  - R²: 0.997 (synthetic data; Random Forest scored 1.00)
+- **Top drivers (feature importance):** Age (0.68), Stroke (0.04), CT Scan & Medication (0.03)
 
 ---
 
@@ -724,10 +716,9 @@ hospital_operations_analysis/
 **Objective:** Build, train, and evaluate machine learning models
 
 **Key Activities:**
-- Train/test split (70/30 stratified sampling)
+- Train/test split (80/20)
 - Trained 9 models across 3 algorithms for each prediction task
-- 5-fold cross-validation for hyperparameter tuning
-- Feature importance analysis using SHAP values
+- Feature importance analysis (tree-based importances)
 - Model comparison and selection
 
 **Models Developed:**
@@ -737,14 +728,14 @@ hospital_operations_analysis/
    - Logistic Regression (baseline): AUC 0.959, Precision 0.72
 
 2. **Cost Prediction** (Regression)
-   - XGBoost (selected): RMSE $1,189, R² 0.82
-   - Linear Regression: RMSE $2,341
-   - Random Forest: RMSE $1,456
+   - Random Forest (selected): R² 1.00*
+   - Linear Regression: R² 1.00*
+   - Gradient Boosting: R² 0.999 (RMSE ≈ $302)*
 
 3. **Satisfaction Prediction** (Regression)
-   - Gradient Boosting (selected): MAE 0.31, R² 0.68
-   - Linear Regression: MAE 0.48
-   - Random Forest: MAE 0.39
+   - Gradient Boosting (selected): MAE 0.036, R² 0.997*
+   - Linear Regression: MAE 0.093, R² 0.966
+   - Random Forest: MAE 0.00, R² 1.00*
 
 **Outputs:**
 - 3 trained models (saved as .pkl files)
@@ -763,9 +754,9 @@ jupyter notebook
 # Then navigate to notebooks/ and open files in order
 
 # Option 2: Command Line Execution
-jupyter nbconvert --to notebook --execute notebooks/01_data_cleaning.ipynb
-jupyter nbconvert --to notebook --execute notebooks/02_eda.ipynb
-jupyter nbconvert --to notebook --execute notebooks/03_modeling.ipynb
+jupyter nbconvert --to notebook --execute notebooks/hospital_operations_optimization.ipynb
+jupyter nbconvert --to notebook --execute notebooks/eda.ipynb
+jupyter nbconvert --to notebook --execute notebooks/modeling.ipynb
 ```
 
 **Note:** Notebooks contain embedded outputs (charts, tables, metrics) so you can view results without running code.

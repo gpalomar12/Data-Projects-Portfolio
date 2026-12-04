@@ -15,7 +15,7 @@
   },
   "readmission_prediction_model": {
     "algorithm": "Random Forest Classifier",
-    "training_approach": "70/30 stratified train-test split",
+    "training_approach": "80/20 train-test split (test_size=0.2)",
     "features": 17,
     "hyperparameters": {
       "n_estimators": 200,
@@ -62,6 +62,7 @@
   },
   "cost_prediction_model": {
     "algorithm": "Random Forest / Gradient Boosting",
+    "metric_note": "rmse = sqrt(MSE). The notebook prints MSE under the label RMSE.",
     "dataset_note": "Cost values are fixed per condition/procedure in synthetic data, producing near-perfect regression scores",
     "model_comparison": {
       "random_forest": {
@@ -70,7 +71,7 @@
         "r_squared": 1.0
       },
       "gradient_boosting": {
-        "rmse": 91082,
+        "rmse": 302,
         "mae": 261,
         "r_squared": 0.999
       },
@@ -91,15 +92,16 @@
   },
   "satisfaction_prediction_model": {
     "algorithm": "Gradient Boosting Regressor",
+    "metric_note": "rmse = sqrt(MSE). The notebook prints MSE under the label RMSE.",
     "model_comparison": {
       "gradient_boosting": {
         "mae": 0.036,
-        "rmse": 0.002,
+        "rmse": 0.046,
         "r_squared": 0.997
       },
       "linear_regression": {
         "mae": 0.093,
-        "rmse": 0.027,
+        "rmse": 0.165,
         "r_squared": 0.966
       },
       "random_forest": {
@@ -118,7 +120,8 @@
     "source": "modeling.ipynb — execution_count 14"
   },
   "business_impact": {
-    "total_annual_savings": 1200000,
+    "total_annual_savings": 1207500,
+    "total_note": "Headline = readmission reduction + LOS optimization only. All four initiatives sum to 1,757,500.",
     "breakdown": {
       "readmission_reduction": {
         "amount": 687500,
@@ -126,15 +129,15 @@
       },
       "los_optimization": {
         "amount": 520000,
-        "calculation": "15 freed beds annually, LOS reduced 4.2 -> 3.8 days"
+        "calculation": "~130 bed-days made available per year x $4,000 per bed-day (LOS 4.2 -> 3.8 days)"
       },
       "cost_management": {
         "amount": 400000,
-        "calculation": "10% reduction on $4.2M concentrated in top 3 conditions"
+        "calculation": "Conservative case within 8-12% of $4.2M top-3-condition costs ($336K-$504K); excluded from headline"
       },
       "resource_optimization": {
         "amount": 150000,
-        "calculation": "12% overtime reduction from data-driven staffing"
+        "calculation": "Illustrative labor-cost assumption; excluded from headline"
       }
     }
   },

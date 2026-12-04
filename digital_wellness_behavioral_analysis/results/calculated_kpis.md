@@ -96,12 +96,12 @@ print(f"R²: {r2:.3f}, RMSE: {rmse:.3f}")
 
 ### Insight #3: Sleep Quality Matters More Than Duration
 
-**Claim:** "Sleep quality has 8.6x greater impact than sleep duration"
+**Claim:** "Sleep quality has about 13x the standardized effect of sleep duration"
 
 **Calculation:**
-- Sleep quality coefficient: +1.840
-- Sleep duration coefficient: +0.214
-- Ratio: 1.840 ÷ 0.214 = **8.60x**
+- Sleep quality standardized coefficient: +1.195 (raw +1.840 per quality point)
+- Sleep duration standardized coefficient: +0.090 (raw +0.214 per hour)
+- Ratio: 1.195 ÷ 0.090 = **13.3x** (the old 8.6x divided raw coefficients measured in different units)
 - Status: ✅ **VERIFIED EXACTLY**
 
 ---

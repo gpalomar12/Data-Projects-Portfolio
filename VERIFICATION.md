@@ -13,7 +13,7 @@ The script recomputes figures from the data in this repo, scans every README for
 | Project | Claims (all re-computed by the script) |
 |---|---|
 | CMS Gaps in Care | 10,347 records; 85 practices; 271 provider locations; 34 measures; 12 patient groups; 64,631 patients needing gap closure; 5,979 records with gaps (57.8%); 4,368 with none (42.2%); average rate 61.3% (65.1% patient-weighted); top location 8.3% of gaps, top 5 22.4%, top 10 35.9%, top 20 54.2%; per-measure record counts and average rates |
-| SQL B2B | 4,050 orders; 351 accounts; 8,273 web events; $10.43M revenue; Standard 72.9% / Gloss 11.9% / Poster 15.2%; top 10 accounts $1.59M (15.3%); Northeast vs Midwest +164%; Dec 2013 $177K to Dec 2016 $916K (+417%); Dec 2016 +72% vs Nov 2016, 3.4x Dec 2015; largest MoM +103.9% / -30.7%; direct traffic 62.2% of events; mean 0.5-day lag from first web event to first order |
+| SQL B2B | 4,050 orders; 351 accounts; 8,273 web events; $10.43M revenue; Standard 72.9% / Gloss 11.9% / Poster 15.2%; top 10 accounts $1.59M (15.3%); Northeast vs Midwest +164%; Dec 2013 $177K to Dec 2016 $916K (+417%); Dec 2016 +72% vs Nov 2016, 3.4x Dec 2015; largest MoM +103.9% / -30.7%; direct traffic 62.2% of events; mean 0.5-day lag from first web event to first order; median 2 web events before first order; region shares 34.5 / 28.7 / 23.7 / 13.1%; rep revenue correlates with order count (r 0.91) more than average order value (r 0.49) |
 | Digital Wellness | R² 0.856 (about 86% of variance); 5,000 participants; stress standardized beta -8.724; stress is 2.5x physical activity and 7x sleep quality (standardized) |
 | Hospital | 365 high-risk patients (37.1% of 985); 967 clean records; scenario arithmetic (each dollar figure below) |
 
@@ -66,4 +66,20 @@ The "62% of costs from 3 conditions ($4.2M of $6.8M)" figure comes from the note
 | Hospital: "dashboard deployed to 5 administrators", "12% overtime reduction", "reduces crisis management by 40%", "production-ready models deployed", "real-time risk scoring" | Removed or marked proposed | Synthetic demo; nothing was deployed |
 | Hospital: "5 interactive dashboards" | 5-page Power BI report | Accurate description of the .pbix |
 | Portfolio: "Power BI dashboard" for CMS | Excel/Power Query dashboard | Matches the repo tech stack |
+| SQL: Northeast 34.6%, West 23.8% (results table) | 34.5%, 23.7% | Rounding of 34.52 and 23.74 |
+| SQL: top reps win on average order value, not order count | Top reps win mainly on order volume | Rep revenue correlates 0.91 with order count, 0.49 with AOV |
+| SQL: "5-10% shift worth $380K-$760K annually"; Poster 15.3%; "73% Standard" | Sizing benchmark over 2013-2017; 15.2%; 72.9% | The $380K-$760K is 5-10% of all-period Standard revenue, not annual |
+| SQL: December "peaks in 2015" | Dec 2016 was the record month; March 2015 beat Dec 2015 | 2015's highest month was March ($308K) |
+| SQL: KPI index query line numbers | Corrected | Pointed at the wrong lines of core_analysis_queries.sql |
+| CMS: 98.7% file read success | 98.9% | 445/450 |
+| CMS: measure categories 3+6+4+4+8+5+3+4 (=37), incl. Cervical, Aspirin, COPD | 4+8+3+3+6+3+3+4 = 34 | Rebuilt from the measure names in the data |
+| CMS data dictionary: per-measure average rates (22 measures), denominator total and distribution, 98.7% formula pass rate | Recomputed | Older dataset version |
+| Wellness: "86% accuracy" | Explains 86% of variance | R² is not accuracy |
+| Wellness: "8.7x standardized coefficient" | Standardized coefficient -8.72 | It is a coefficient, not a ratio |
+| Wellness: sleep quality 8.6x sleep duration | ~13x (standardized) | 8.6x divided raw coefficients in different units |
+| Wellness: "mindfulness correlates with lower stress (β 0.022)" | Small direct effect on mental health | β 0.022 is mindfulness → mental health score |
+| Hospital: cost model "XGBoost, RMSE $1,189, R² 0.82, MAPE 12.4%"; satisfaction "MAE 0.31, R² 0.68"; SHAP drivers | Notebook outputs (R² ≈ 1.0, synthetic) and RF importances | Numbers did not appear in modeling.ipynb |
+| Hospital: 70/30 split, 690 training patients | 80/20, 788 / 197 | `test_size=0.2` in the notebook |
+| Hospital: RMSE values in KPI/JSON files | sqrt of notebook value | Notebook prints MSE under the label RMSE |
+| Hospital JSON: "15 freed beds", "12% overtime reduction", total $1.2M | 130 bed-days; illustrative; $1,207,500 | Matched README scenario table |
 | Resume PDF in repo (old numbers, "70 ACO analysts") | Current resume | Titles and metrics now match LinkedIn |

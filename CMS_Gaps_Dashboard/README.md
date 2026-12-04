@@ -105,7 +105,7 @@ for f in all_files:
     except Exception as e:
         print(f"Skipped {f} due to: {e}")
         
-# Result: 98.7% file read success rate (445/450 files)
+# Result: 98.9% file read success rate (445/450 files)
 ```
 
 ---
@@ -484,14 +484,15 @@ HEDIS  | Group fno     | ★Adult BMI Assessment (ABA)   | Walter, Ed... | Smith
 **Note:** ★ indicates high-priority HEDIS measure. See [Data Dictionary](https://github.com/gpalomar12/Data-Projects-Portfolio/blob/main/CMS_Gaps_Dashboard/Data/Documentation/CMS_Dashboard_Data_Dictionary.md) for a complete list of all 34 measures.
 
 ### Measure Categories (34 Total)
-- **Cancer Screening** (3 measures): Colorectal, Breast, Cervical
-- **Diabetes Management** (6 measures): HbA1c control, Eye exams, Nephropathy, Blood pressure
-- **Cardiovascular Health** (4 measures): Blood pressure control, Statin therapy, Aspirin use
-- **Medication Adherence** (4 measures): Diabetes meds, Hypertension meds, Cholesterol meds
-- **Preventive Care & Screening** (8 measures): BMI assessment, Tobacco screening, Depression screening, Immunizations
-- **Chronic Disease Management** (5 measures): Rheumatoid arthritis, Osteoporosis, COPD, Depression remission
+*Counts are distinct `Measure Name` values in the dataset; HEDIS (★) and non-HEDIS versions of the same measure are counted separately.*
+- **Cancer Screening** (4 measures): Colorectal and Breast, each in ★ and non-★ versions
+- **Diabetes Management** (8 measures): HbA1c control <8% and <9%, HbA1c poor control, Eye exam, Nephropathy
+- **Cardiovascular Health** (3 measures): Controlling high blood pressure (★ and non-★), Statin therapy
+- **Medication Adherence** (3 measures): Diabetes meds, Hypertension meds, Cholesterol meds
+- **Preventive Care & Screening** (6 measures): BMI assessment, Tobacco screening, Depression screening, Influenza immunization, Unhealthy alcohol use, Fall risk
+- **Chronic Disease Management** (3 measures): Rheumatoid arthritis, Osteoporosis, Depression remission
 - **Care for Older Adults** (3 measures): Functional status, Medication review, Pain assessment
-- **Wellness & Visits** (4 measures): Annual wellness visits, PCP visits
+- **Wellness & Visits** (4 measures): Annual wellness visit, Annual wellness bundle, Wellness bundle, PCP visits
 
 ### Data Volume by Entity
 | Entity Type | Count | Avg Records per Entity |

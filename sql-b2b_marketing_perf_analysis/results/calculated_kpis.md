@@ -27,7 +27,7 @@ This document maps every quantitative claim in the project README to its data so
 | #2 Account (Core-Mark) | $213.9K | `top_10_accounts.csv` | Row 2 |
 | Pacific Life vs Core-Mark Gap | 18% more | Calculated | ($252.7K - $213.9K) ÷ $213.9K = 0.181 |
 
-**Query Reference:** `core_analysis_queries.sql` - Lines 38-43 ("Customer and Account Performance Top 10")
+**Query Reference:** `core_analysis_queries.sql` - Lines 28-38 ("Customer and Account Performance Top 10")
 
 ---
 
@@ -42,7 +42,7 @@ This document maps every quantitative claim in the project README to its data so
 | **Northeast-to-Midwest Ratio** | **2.64:1** | Calculated | $3.60M ÷ $1.36M = 2.64 |
 | **Performance Gap** | **164%** | Calculated | (($3.60M - $1.36M) ÷ $1.36M) × 100 = 164.0% |
 
-**Query Reference:** `core_analysis_queries.sql` - Lines 80-92 ("Revenue Contribution by Region")
+**Query Reference:** `core_analysis_queries.sql` - Lines 72-84 ("Revenue Contribution by Region")
 
 ---
 
@@ -63,7 +63,7 @@ This document maps every quantitative claim in the project README to its data so
 | 5% of Standard revenue | $380K | $7.60M × 0.05 (sizing benchmark, not a forecast) |
 | 10% of Standard revenue | $760K | $7.60M × 0.10 (sizing benchmark, not a forecast) |
 
-**Query Reference:** `core_analysis_queries.sql` - Lines 104-114 ("Revenue Share by Product Type")
+**Query Reference:** `core_analysis_queries.sql` - Lines 93-109 ("Revenue Share by Product Type")
 
 ---
 
@@ -106,7 +106,7 @@ This document maps every quantitative claim in the project README to its data so
 | Largest MoM Decline | -30.7% (May 2015; excludes partial Jan 2017) | Min MoM % in monthly data |
 | Largest MoM Increase | +103.9% (March 2015) | Max MoM % in monthly data |
 
-**Query Reference:** `core_analysis_queries.sql` - Lines 3-8 & 11-31 ("Monthly Revenue Trend" & "Month-Over-Month Growth")
+**Query Reference:** `core_analysis_queries.sql` - Lines 1-10 & 11-27 ("Monthly Revenue Trend" & "Month-Over-Month Growth")
 
 ---
 
@@ -116,3 +116,10 @@ All metrics can be reproduced by running queries in `core_analysis_queries.sql` 
 
 ### Quick Verification Commands
 ```sql
+SELECT COUNT(*) FROM fact_orders;       -- 4,050
+SELECT COUNT(*) FROM dim_accounts;      -- 351
+SELECT COUNT(*) FROM fact_web_events;   -- 8,273
+SELECT ROUND(SUM(total_amt_usd), 2) FROM fact_orders;  -- 10,428,952.48
+```
+
+Every figure above is also recomputed from `data/archive/archive.zip` by [`verification/verify_claims.py`](../../verification/verify_claims.py).

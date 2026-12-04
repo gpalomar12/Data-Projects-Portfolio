@@ -114,32 +114,34 @@ The Accountable Care Organization (ACO) or insurance payer entity to which patie
 The specific CMS quality measure being tracked for performance and gap closure.
 
 **Top 15 Measures by Record Count:**
+*(Avg Rate = simple mean of record-level rates)*
 | Rank | Measure Name | Records | Avg Rate |
 |------|--------------|---------|----------|
-| 1 | ★Colorectal Cancer Screening (COL) | 931 | 55.0% |
+| 1 | ★Colorectal Cancer Screening (COL) | 931 | 51.6% |
 | 2 | ★Adult BMI Assessment (ABA) | 912 | 78.5% |
-| 3 | ★Breast Cancer Screening (BCS) | 845 | 63.1% |
-| 4 | ★Diabetes: Eye exam (retinal) performed | 691 | 68.4% |
+| 3 | ★Breast Cancer Screening (BCS) | 845 | 50.0% |
+| 4 | ★Diabetes: Eye exam (retinal) performed | 691 | 31.9% |
 | 5 | ★Diabetes: Medical attention for nephropathy | 691 | 90.0% |
 | 6 | ★Controlling High Blood Pressure (CBP) | 689 | 80.5% |
-| 7 | ★Diabetes: HbA1c control <8.0% | 615 | 65.7% |
+| 7 | ★Diabetes: HbA1c control <8.0% | 615 | 54.0% |
 | 8 | ★Medication Adherence for Hypertension (ACEi or ARB) and RASA | 575 | 83.5% |
 | 9 | ★Medication Adherence for Oral Diabetes Medications | 517 | 81.6% |
 | 10 | ★Medication Adherence for Cholesterol (Statins) | 401 | 83.0% |
-| 11 | ★Disease-Modifying Anti-Rheumatic Drug Therapy for Rheumatoid Arthritis (ART) | 396 | 68.9% |
-| 12 | ★Osteoporosis Management in Women Who Had a Fracture (OMW) | 366 | 44.5% |
-| 13 | ★Unhealthy Alcohol Use Screening and Follow-Up (ASF) | 218 | 52.6% |
-| 14 | Annual Wellness Bundle | 218 | 60.2% |
-| 15 | ★Care for Older Adults (COA): Functional Status Assessment | 174 | 71.5% |
+| 11 | ★Disease-Modifying Anti-Rheumatic Drug Therapy for Rheumatoid Arthritis (ART) | 396 | 65.8% |
+| 12 | ★Osteoporosis Management in Women Who Had a Fracture (OMW) | 366 | 60.1% |
+| 13 | Annual Wellness Bundle | 218 | 33.9% |
+| 14 | ★Unhealthy Alcohol Use Screening and Follow-Up (ASF) | 218 | 2.5% |
+| 15 | ★Care for Older Adults (COA): Functional Status Assessment | 174 | 41.1% |
 
-**Measure Categories:**
-- **Cancer Screening** (3 measures): Colorectal, Breast, Cervical
-- **Diabetes Management** (6 measures): HbA1c control, Eye exams, Nephropathy
-- **Cardiovascular** (4 measures): Blood pressure, Medication adherence
-- **Preventive Care** (8 measures): Depression screening, Tobacco cessation, Immunizations
-- **Chronic Disease** (5 measures): COPD, Rheumatoid arthritis, Osteoporosis
-- **Medication Adherence** (4 measures): Statins, Diabetes meds, Hypertension meds
+**Measure Categories (34 total; ★ and non-★ versions counted separately):**
+- **Cancer Screening** (4 measures): Colorectal, Breast
+- **Diabetes Management** (8 measures): HbA1c control <8% and <9%, HbA1c poor control, Eye exam, Nephropathy
+- **Cardiovascular** (3 measures): Controlling high blood pressure, Statin therapy
+- **Medication Adherence** (3 measures): Diabetes, Hypertension, Cholesterol
+- **Preventive Care & Screening** (6 measures): BMI, Tobacco, Depression screening, Influenza, Unhealthy alcohol use, Fall risk
+- **Chronic Disease** (3 measures): Rheumatoid arthritis, Osteoporosis, Depression remission
 - **Care for Older Adults** (3 measures): Functional status, Medication review, Pain assessment
+- **Wellness & Visits** (4 measures): Annual wellness visit, Annual wellness bundle, Wellness bundle, PCP visits
 
 **Naming Conventions:**
 - ★ prefix indicates high-priority HEDIS measure
@@ -367,7 +369,7 @@ The total number of clinically eligible patients for this measure (Met + Not Met
 | **Maximum** | 3,554 |
 | **Mean** | 50.1 patients |
 | **Median** | 10 patients |
-| **Total Across Dataset** | 517,853 patients |
+| **Total Across Dataset** | 517,997 patients |
 
 **Calculation Formula:**
 ```
@@ -375,19 +377,19 @@ Denominator = Met + Not Met
 ```
 
 **Validation:**
-In 98.7% of records, this formula holds true. Discrepancies (1.3%) occur when:
+In 99.5% of records, this formula holds true. Discrepancies (0.5%) occur when:
 - Records have zero in both Met and Not Met fields
 - Data entry errors in source system
 
 **Distribution:**
 | Range | Count | Percentage |
 |-------|-------|------------|
-| 0 | 35 | 0.3% |
-| 1-10 | 5,689 | 55.0% |
-| 11-50 | 2,934 | 28.4% |
-| 51-100 | 983 | 9.5% |
-| 101-500 | 644 | 6.2% |
-| 500+ | 62 | 0.6% |
+| 0 | 127 | 1.2% |
+| 1-10 | 5,106 | 49.3% |
+| 11-50 | 2,913 | 28.2% |
+| 51-100 | 984 | 9.5% |
+| 101-500 | 1,059 | 10.2% |
+| 500+ | 158 | 1.5% |
 
 **Business Rules:**
 - Should equal Met + Not Met (excluding Exclusions and Exceptions)
@@ -992,14 +994,14 @@ WHERE Export_Timestamp = (
 
 **1. ★Colorectal Cancer Screening (COL)**
 - **Records:** 931
-- **Average Rate:** 55.0%
+- **Average Rate:** 51.6%
 - **Typical Goal:** 70%
 - **Definition:** Percentage of adults aged 50-75 who had appropriate colorectal cancer screening
 - **Screening Methods:** Colonoscopy (10 years), FIT test (annual), Cologuard (3 years)
 
 **2. ★Breast Cancer Screening (BCS)**
 - **Records:** 845
-- **Average Rate:** 63.1%
+- **Average Rate:** 50.0%
 - **Typical Goal:** 78-90%
 - **Definition:** Percentage of women aged 50-74 who had mammogram within 27 months
 
@@ -1013,24 +1015,24 @@ WHERE Export_Timestamp = (
 
 **4. ★Diabetes: HbA1c control <8.0%**
 - **Records:** 615
-- **Average Rate:** 65.7%
+- **Average Rate:** 54.0%
 - **Typical Goal:** 80%
 - **Definition:** Percentage of diabetic patients aged 18-75 with HbA1c < 8.0%
 
 **5. ★Diabetes: HbA1c Poor control (≥8.0%)**
 - **Records:** 79
-- **Average Rate:** 34.3% (inverse measure)
+- **Average Rate:** 50.7% (inverse measure)
 - **Typical Goal:** <20%
 - **Definition:** Percentage with poor control (lower is better)
 
 **6. Diabetes: Hemoglobin A1c Poor Control**
 - **Records:** 89
-- **Average Rate:** 31.2%
+- **Average Rate:** 42.5%
 - **Typical Goal:** <15%
 
 **7. ★Diabetes: Eye exam (retinal) performed**
 - **Records:** 691
-- **Average Rate:** 68.4%
+- **Average Rate:** 31.9%
 - **Typical Goal:** 85%
 - **Definition:** Diabetic retinal eye exam within 12 months
 
@@ -1042,12 +1044,12 @@ WHERE Export_Timestamp = (
 
 **9. Diabetes: Hemoglobin A1c Control (< 8.0%) (NNN)**
 - **Records:** 90
-- **Average Rate:** 67.8%
+- **Average Rate:** 51.0%
 - **Typical Goal:** 80%
 
 **10. Diabetes: Hemoglobin A1c Control (< 9.0%) (NNN)**
 - **Records:** 90
-- **Average Rate:** 79.4%
+- **Average Rate:** 57.6%
 - **Typical Goal:** 85%
 
 **11. Diabetes: Medical Attention for Nephropathy (NNN)**
@@ -1065,7 +1067,7 @@ WHERE Export_Timestamp = (
 
 **13. Hypertension (HTN): Controlling High Blood Pressure**
 - **Records:** 111
-- **Average Rate:** 78.9%
+- **Average Rate:** 57.2%
 - **Typical Goal:** 90.73%
 
 **14. ★Medication Adherence for Hypertension (ACEi or ARB) and RASA**
@@ -1099,17 +1101,17 @@ WHERE Export_Timestamp = (
 
 **19. ★Unhealthy Alcohol Use Screening and Follow-Up (ASF)**
 - **Records:** 218
-- **Average Rate:** 52.6%
+- **Average Rate:** 2.5%
 - **Typical Goal:** 79%
 
 **20. Preventive Care and Screening: Influenza Immunization**
 - **Records:** 118
-- **Average Rate:** 61.4%
+- **Average Rate:** 72.0%
 - **Typical Goal:** 92.3%
 
 **21. Preventive Care and Screening: Screening for Clinical Depression and Follow-up Plan**
 - **Records:** 120
-- **Average Rate:** 68.9%
+- **Average Rate:** 33.5%
 - **Typical Goal:** 92.3%
 
 **22. Preventive Care and Screening: Tobacco Use: Screening and Cessation Intervention**
@@ -1119,7 +1121,7 @@ WHERE Export_Timestamp = (
 
 **23. Falls: Screening for Future Fall Risk**
 - **Records:** 111
-- **Average Rate:** 62.7%
+- **Average Rate:** 33.1%
 - **Typical Goal:** 87%
 
 **24. Colorectal Cancer Screening** (GPRO version)
@@ -1131,24 +1133,24 @@ WHERE Export_Timestamp = (
 
 **25. ★Disease-Modifying Anti-Rheumatic Drug Therapy for Rheumatoid Arthritis (ART)**
 - **Records:** 396
-- **Average Rate:** 68.9%
+- **Average Rate:** 65.8%
 - **Typical Goal:** 87%
 
 **26. ★Osteoporosis Management in Women Who Had a Fracture (OMW)**
 - **Records:** 366
-- **Average Rate:** 44.5%
+- **Average Rate:** 60.1%
 - **Typical Goal:** 71%
 
 **27. Depression Remission at Twelve Months**
 - **Records:** 56
-- **Average Rate:** 38.2%
+- **Average Rate:** 16.4%
 - **Typical Goal:** 10%
 
 #### Care for Older Adults (3)
 
 **28. ★Care for Older Adults (COA): Functional Status Assessment**
 - **Records:** 174
-- **Average Rate:** 71.5%
+- **Average Rate:** 41.1%
 - **Typical Goal:** 87%
 
 **29. ★Care for Older Adults (COA): Medication Review**
@@ -1158,29 +1160,29 @@ WHERE Export_Timestamp = (
 
 **30. ★Care for Older Adults (COA): Pain Assessment**
 - **Records:** 174
-- **Average Rate:** 74.8%
+- **Average Rate:** 50.3%
 - **Typical Goal:** 87%
 
 #### Wellness & Visits (4)
 
 **31. Annual Wellness Bundle (NNN)**
 - **Records:** 218
-- **Average Rate:** 60.2%
+- **Average Rate:** 33.9%
 - **Typical Goal:** 85%
 
 **32. Visits: Annual Wellness Visit (NNN)**
 - **Records:** 123
-- **Average Rate:** 54.7%
+- **Average Rate:** 15.0%
 - **Typical Goal:** 80%
 
 **33. Visits: Visit at PCP Location ()**
 - **Records:** 123
-- **Average Rate:** 68.3%
+- **Average Rate:** 56.1%
 - **Typical Goal:** 85%
 
 **34. Visits: Wellness Bundle ()**
 - **Records:** 123
-- **Average Rate:** 58.9%
+- **Average Rate:** 17.2%
 - **Typical Goal:** 85%
 
 ---
@@ -1243,7 +1245,7 @@ PRIMARY KEY = Practice + Location + Measure Name + Patient Group + Export Timest
    ```
    Denominator = Met + Not Met
    ASSERT: Denominator = Met + Not Met
-   Current Pass Rate: 98.7%
+   Current Pass Rate: 99.5%
    ```
 
 3. **PNTRG Calculation**

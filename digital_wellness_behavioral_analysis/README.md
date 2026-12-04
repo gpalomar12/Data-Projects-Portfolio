@@ -230,7 +230,7 @@ The EDA revealed quantifiable relationships between lifestyle behaviors and ment
 
 - Sleep Quality is the second-strongest positive predictor (β = +1.84, standardized coefficient = +1.20), where each 1-point improvement in sleep quality corresponds to a 1.84-point increase in mental health score
 - Physical Activity is the strongest positive predictor (β = +1.51, standardized coefficient = +3.47), with each additional hour of weekly activity improving mental health scores by 1.5 points
-- Stress Level shows the largest negative impact (β = -2.97, standardized coefficient = -8.72), representing a 2.97-point decrease in mental health for every 1-point increase in stress—2.5x stronger than physical
+- Stress Level shows the largest negative impact (β = -2.97, standardized coefficient = -8.72), representing a 2.97-point decrease in mental health for every 1-point increase in stress; its standardized effect is 2.5x that of physical
   activity's positive effect
 - Caffeine Intake has a negligible impact (β = -0.002, standardized coefficient = -0.14) compared to other behavioral factors
 - Mindfulness Practice shows a small but measurable positive effect (β = +0.022, standardized coefficient = +0.15)
@@ -357,7 +357,7 @@ This interactive Looker Studio dashboard operationalizes the regression findings
 #### What This Page Enables:
 
 - **Age-Based Segmentation:** Product managers can identify which age groups have the poorest sleep or highest stress levels, informing age-targeted feature releases (e.g., stress reduction tools for 30-40 year-olds if that segment shows elevated stress)
-- **Feature Prioritization Validation:** The feature importance visualization confirms that stress reduction features should be prioritized over caffeine tracking, given stress's 8.7x standardized coefficient vs. caffeine's -0.14
+- **Feature Prioritization Validation:** The feature importance visualization confirms that stress reduction features should be prioritized over caffeine tracking, given stress's standardized coefficient of -8.72 vs. caffeine's -0.14
 - **Baseline Metrics:** Wellness coordinators can establish population averages (e.g., "average user sleeps 6.8 hours with stress level of 5.2") to benchmark individual users against
 - **Resource Allocation:** Leadership can justify investing in stress management content over other wellness features based on quantified impact data
 
@@ -382,7 +382,7 @@ This interactive Looker Studio dashboard operationalizes the regression findings
 - **Demographic-Specific Strategies:** Identify whether certain behavioral interventions (e.g., social media reduction) work better for specific age groups or locations (urban vs. rural)
 
 #### Specific Insights Displayed:
-1) **Mindfulness vs. Stress Level** → Longer mindfulness sessions correlate with lower stress, but the effect is modest (β = +0.022). Decision Enabled: Set realistic user expectations—mindfulness helps but isn't a silver bullet; combine with activity and sleep interventions for maximum impact.
+1) **Mindfulness vs. Mental Health** → Mindfulness minutes have only a small direct effect on mental health score once stress and other factors are in the model (β = +0.022 per daily minute). Decision Enabled: Set realistic user expectations—mindfulness helps but isn't a silver bullet; combine with activity and sleep interventions for maximum impact.
 2) **Physical Activity vs. Mental Health** → Strong positive relationship (β = +1.51) confirms that activity tracking features should be prominent. Decision Enabled: Prioritize activity goal-setting features and push notifications encouraging movement, as this is the #2 predictor of mental wellness.
 3) **Mood vs. Sleep Efficiency** → Better sleep quality (not just duration) drives improved mood. Decision Enabled: Develop sleep quality assessment tools (sleep tracking, sleep environment tips) rather than just sleep duration counters.
 4) **Social Media Ratio vs. Mood Rating** → Excessive social media use relative to total screen time correlates with lower mood. Decision Enabled: Create "digital wellness" features that alert users when social media consumption exceeds healthy thresholds, or implement "social media breaks" within the app.
@@ -407,11 +407,11 @@ Stress Level has the strongest effect on mental health (β = -2.97, standardized
 2) **Physical Activity Delivers the Strongest Positive Impact**
 Each additional hour of weekly physical activity improves mental health scores by +1.51 points (standardized = +3.47). A person increasing activity from 2 to 5 hours/week could expect a ~4.5-point mental health improvement, assuming other factors remain constant.
 3) **Sleep Quality Matters More Than Sleep Duration**
-Sleep quality (β = +1.84) has an 8.6x greater impact than sleep duration (β = +0.21), suggesting that wellness programs should prioritize sleep hygiene interventions over simply encouraging more hours of sleep.
+Sleep quality has about 13x the standardized effect of sleep duration (standardized +1.20 vs +0.09; raw β = +1.84 per quality point vs +0.21 per hour), suggesting that wellness programs should prioritize sleep hygiene interventions over simply encouraging more hours of sleep.
 4) **Mindfulness and Caffeine Have Minimal Direct Effects**
 Despite popular perception, mindfulness minutes (β = +0.022) and caffeine intake (β = -0.002) show negligible individual impact. However, these may work indirectly through their effects on sleep quality and stress levels.
 5) **Model Enables Predictive Wellness Scoring**
-The regression model (R² = 0.856, RMSE = 5.07) can predict mental health outcomes with 86% accuracy, enabling wellness platforms to identify at-risk users and personalize interventions before mental health declines become severe.
+The regression model (R² = 0.856, RMSE = 5.07) explains 86% of the variance in mental health scores, enabling wellness platforms to identify at-risk users and personalize interventions before mental health declines become severe.
 6) **Dashboard Translates Analysis into Operational Insights**
 The Looker Studio dashboard operationalizes these findings, allowing product teams to segment users by behavioral patterns, track intervention effectiveness, and identify which demographics would benefit most from specific wellness features.
 
@@ -422,7 +422,7 @@ The Looker Studio dashboard operationalizes these findings, allowing product tea
 This analysis successfully identified and quantified the behavioral drivers of mental wellness using smart device usage data. By engineering lifestyle metrics and training an interpretable regression model (R² = 0.856), the project delivers actionable insights for wellness product development.
 
 ### Key Finding
-**Stress management emerges as the single highest-priority intervention area**, with a negative impact (β = -2.97) 2.5x larger than the strongest positive factor (physical activity). This finding suggests that wellness platforms should prioritize stress-reduction features over other interventions to maximize mental health outcomes for users.
+**Stress management emerges as the single highest-priority intervention area**, with a standardized effect (-8.72) 2.5x larger than the strongest positive factor (physical activity, +3.47). This finding suggests that wellness platforms should prioritize stress-reduction features over other interventions to maximize mental health outcomes for users.
 
 ### Business Value
 This analysis provides wellness companies and wearable device manufacturers with a **data-driven framework** to:

@@ -92,6 +92,21 @@ lag = (first_o - first_w).dropna().dt.total_seconds() / 86400
 check("B2B", "mean days first web event -> first order", round(lag.mean(), 1), 0.5, 0.05)
 check("B2B", "median first-order lag is under 1 hour", bool(lag.median() < 1 / 24), True)
 
+# region shares (README results table) and rep drivers (Sales Performance Drivers)
+for name, exp in [("Northeast", 34.5), ("Southeast", 28.7), ("West", 23.7), ("Midwest", 13.1)]:
+    check("B2B", f"{name} % of revenue", round(rr[name] / rr.sum() * 100, 1), exp, 0.05)
+rep = m.groupby("sales_rep_id")["total_amt_usd"].agg(["sum", "size", "mean"])
+check("B2B", "rep revenue vs order count correlation", round(rep["sum"].corr(rep["size"]), 2), 0.91, 0.005)
+check("B2B", "rep revenue vs avg order value correlation", round(rep["sum"].corr(rep["mean"]), 2), 0.49, 0.005)
+fo = web.merge(first_o.rename("fo"), left_on="account_id", right_index=True)
+pre = fo[fo["occurred_at"] < fo["fo"]].groupby("account_id").size().reindex(first_o.index, fill_value=0)
+check("B2B", "median web events before first order", float(pre.median()), 2.0)
+check("B2B", "March 2015 revenue $K", round(mo["2015-03"] / 1e3), 308, 0.5)
+
+# CMS data dictionary: denominator integrity
+check("CMS", "Denominator = Met + Not Met (% of records)", round(((cms["Met"] + cms["Not Met"]) == cms["Denominator"]).mean() * 100, 1), 99.5, 0.05)
+check("CMS", "total denominator", int(cms["Denominator"].sum()), 517997)
+
 # ------------------------------------------------------------------ Hospital (scenario arithmetic + published model outputs)
 hp = json.loads(read("hospital_operations_analysis/results/model_performance.json"))
 rs = hp["readmission_prediction_model"]["risk_segmentation"]
@@ -122,7 +137,12 @@ STALE = ["200 → 8", "200 to 8 hours", "98% time reduction", "3+ weeks to 4 hou
          "$75K", "$75,000", "520 hours", "$500K", "Downtown Primary Care", "55.5%", "73.2%", "26.8%", "416%", "+25.31%",
          "9,273", "10,428+", "reactive crisis management by 40%", "production-ready ML models deployed", "deployed to 5 hospital",
          "cut my reporting time from 3 weeks", "VP of Clinical Operations", "5 interactive dashboards", "5 interactive Power BI", "link_to_kaggle", "[Immediate]", "real-time", "real time", "KPN Optimize",
-         "6x larger than sleep", "3x more impactful", "70 ACO analysts", "15 beds × 85%"]
+         "6x larger than sleep", "3x more impactful", "70 ACO analysts", "15 beds × 85%",
+         "34.6%", "23.8%", "$307K", "$380K-$760K annually", "higher average order values rather than",
+         "98.7%", "517,853", "Cervical", "Aspirin", "COPD",
+         "86% accuracy", "8.7x standardized", "8.6x greater", "Longer mindfulness sessions correlate with lower stress",
+         "XGBoost Regressor", "$1,189", "R²: 0.68", "MAE 0.31", "70/30", "690 patients", "Previous readmissions (0.31)",
+         "Communication quality (0.35)", "01_data_cleaning", "15 freed beds"]
 docs = [p for p in ROOT.rglob("*.md") if p.name != "VERIFICATION.md" and ".git" not in p.parts]
 for phrase in STALE:
     hits = [str(p.relative_to(ROOT)) for p in docs if phrase.lower() in p.read_text(encoding="utf-8", errors="ignore").lower()]

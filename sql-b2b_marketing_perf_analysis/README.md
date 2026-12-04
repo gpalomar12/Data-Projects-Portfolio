@@ -6,7 +6,7 @@ SQL-first analysis of US-based B2B sales, customers, and digital engagement data
 
 **Dataset Scale:** ~$10.4M in total revenue across 4,050 orders from 351 accounts with 8,273 web engagement events
 
-**Data source:** public sample sales dataset (`data/archive/archive.zip`; it appears to be the Parch & Posey training dataset, so add the original source link). Results demonstrate method and are not a real company's performance.  
+**Data source:** public sample sales dataset (`data/archive/archive.zip`; it appears to be the Parch & Posey training dataset; download link under Data Source below). Results demonstrate method and are not a real company's performance.  
 
 ## Key Skills Demonstrated
 - PostgreSQL data modeling. Fact and dimension design
@@ -30,12 +30,12 @@ Based on the analytical queries, this analysis revealed the following business-c
 - **Top 10 accounts represent $1.59M (15.3%) of total revenue**, with Pacific Life alone contributing $252.7K
 - Revenue concentration introduces significant dependency risk if key accounts churn or reduce spending
 - The top account (Pacific Life at $252.7K) generates 18% more revenue than the #2 account (Core-Mark at $213.9K), indicating heavy reliance on individual relationships
-- Regional distribution is highly uneven: Northeast generates **$3.60M (34.6%)** while Midwest contributes only **$1.36M (13.1%)**
+- Regional distribution is highly uneven: Northeast generates **$3.60M (34.5%)** while Midwest contributes only **$1.36M (13.1%)**
 
 ### Sales Performance Drivers
 - Regional performance gaps are substantial: **Northeast outperforms Midwest by 164%** in total revenue
 - The Northeast-to-Midwest revenue ratio (2.64:1) far exceeds any reasonable territory size difference, suggesting strategic market differences rather than just geography
-- Top-performing sales representatives demonstrate higher average order values rather than simply higher order counts
+- Top-performing sales representatives win mainly on order volume: rep revenue tracks order count (r = 0.91) much more closely than average order value (r = 0.49)
 - Performance variation within regions suggests execution and strategy differences, not just market opportunity
 
 ### Customer Engagement Patterns
@@ -55,7 +55,7 @@ Based on the analytical queries, this analysis revealed the following business-c
 - December 2016 ($916K) was 72% above November 2016 ($532K) and 3.4x December 2015 ($267K), indicating accelerating year-end seasonality
 - Month-over-month change ranged from **-30.7%** (May 2015, largest decline excluding partial January 2017) to **+103.9%** (March 2015)
 - Rolling 3-month revenue peaked at **$2.06M** in December 2016, confirming sustained momentum rather than temporary spikes
-- March 2015 showed anomalous spike (+104% MoM growth to $307K), worth investigating for causal factors
+- March 2015 showed anomalous spike (+104% MoM growth to $308K), worth investigating for causal factors
 
 ## Business Implications
 
@@ -74,10 +74,10 @@ These findings enable several actionable strategies:
 - Analyze whether Midwest underperformance stems from market characteristics or execution gaps
 
 ### Rep Coaching & Development
-- Focus coaching on deal sizing and value creation rather than just activity volume
+- Coach on both order volume and deal size; volume explains more of the gap between top and bottom reps
 - Study top performers' approaches to $150K+ accounts and document best practices
 - Implement peer shadowing between Northeast and Midwest teams to transfer winning strategies
-- Set performance targets based on average order value, not just order count
+- Set performance targets on order volume and average order value together
 
 ### Marketing Investment
 - **Capitalize on direct traffic dominance** (5,149 events) by optimizing website conversion paths
@@ -86,14 +86,14 @@ These findings enable several actionable strategies:
 - Consider whether paid channel underinvestment is leaving growth on the table
 
 ### Product Strategy
-- **Analyze bundling opportunities** to shift mix from 73% Standard to more balanced portfolio
-- Test pricing strategies that make Gloss (11.9% of revenue) and Poster (15.3%) more attractive
-- Target 5-10% revenue shift toward non-Standard products, worth $380K-$760K annually
+- **Analyze bundling opportunities** to shift mix from 72.9% Standard to a more balanced portfolio
+- Test pricing strategies that make Gloss (11.9% of revenue) and Poster (15.2%) more attractive
+- Use 5-10% of Standard revenue ($380K-$760K over the full 2013-2017 period) as a sizing benchmark for mix-shift tests, not a forecast
 - Investigate why Standard dominates when other products might have higher margins
 
 ### Revenue Forecasting
-- Leverage December seasonality pattern (peaks in 2015: $267K, 2016: $916K) for year-end planning
-- Account for March volatility (2015 spike to $307K) in quarterly forecasts
+- Plan for year-end demand: December 2016 ($916K) was the highest month on record, and December 2015 ($267K) was 2015's strongest month after the March spike
+- Account for March volatility (2015 spike to $308K) in quarterly forecasts
 - Use rolling 3-month trends ($2.06M peak) as leading indicator for sales capacity needs
 - Build seasonal staffing models around predictable Q4 surge
 
@@ -186,9 +186,9 @@ ORDER BY region_revenue DESC;
 **Results:**
 | region_name | region_revenue | pct_of_total_revenue |
 |-------------|----------------|----------------------|
-| Northeast   | $3,599,720     | 34.6%                |
+| Northeast   | $3,599,720     | 34.5%                |
 | Southeast   | $2,990,085     | 28.7%                |
-| West        | $2,475,455     | 23.8%                |
+| West        | $2,475,455     | 23.7%                |
 | Midwest     | $1,363,692     | 13.1%                |
 
 **What this demonstrates:**
@@ -231,7 +231,7 @@ ON e.account_id = o.account_id;
 - Date arithmetic with EXTRACT(EPOCH FROM...) for precise time calculations
 - Conversion from seconds (EPOCH) to days (÷ 86400) for business-friendly metrics
 
-The query reveals how long accounts typically take to convert after initial web engagement, enabling marketing and sales teams to optimize follow-up timing and resource allocation during the conversion window.
+On this dataset the mean lag is 0.5 days (median under an hour). Both tables start in December 2013, so early lags are censored; treat the result as exploratory rather than a measured conversion window.
 
 ## Why PostgreSQL & SQL-First
 
@@ -262,7 +262,7 @@ This approach proves capability to work in resource-constrained environments, le
 - More sophisticated multi-touch attribution would require additional business rules and weighting
 
 **Data Granularity:**
-- Maintained order-line-level detail in fact_orders to support product-level analysis
+- Maintained order-level detail (one row per order, with per-product quantities and amounts) in fact_orders to support product-level analysis
 - Alternative approach would be pre-aggregated fact tables for performance, but this limits analytical flexibility
 
 **Technology Constraints:**
