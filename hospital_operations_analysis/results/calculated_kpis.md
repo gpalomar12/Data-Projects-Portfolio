@@ -18,7 +18,7 @@ All metrics sourced directly from notebook outputs (`modeling.ipynb`) and valida
 
 ## 🤖 Readmission Prediction Model
 
-**Algorithm:** Random Forest Classifier | **Split:** 70/30 stratified | **Features:** 17
+**Algorithm:** Random Forest Classifier | **Split:** 80/20 (`test_size=0.2`) | **Features:** 17
 
 > ⚠️ This dataset is synthetic with deterministic readmission patterns, producing perfect classification scores. Expected AUC in production: 0.70–0.85.
 
@@ -49,7 +49,7 @@ All metrics sourced directly from notebook outputs (`modeling.ipynb`) and valida
 | Model | RMSE | MAE | R² |
 |-------|------|-----|----|
 | Random Forest | 0 | 0 | 1.0 |
-| Gradient Boosting | $91,082 | $261 | 0.999 |
+| Gradient Boosting | $302 | $261 | 0.999 |
 | Linear Regression | ~$0 | ~$0 | 1.0 |
 
 ### Top Feature Importance (Random Forest)
@@ -70,8 +70,8 @@ All metrics sourced directly from notebook outputs (`modeling.ipynb`) and valida
 
 | Model | MAE | RMSE | R² |
 |-------|-----|------|----|
-| Gradient Boosting | 0.036 | 0.002 | 0.997 |
-| Linear Regression | 0.093 | 0.027 | 0.966 |
+| Gradient Boosting | 0.036 | 0.046 | 0.997 |
+| Linear Regression | 0.093 | 0.165 | 0.966 |
 | Random Forest | 0 | 0 | 1.0 |
 
 ### Top Feature Importance (Random Forest)

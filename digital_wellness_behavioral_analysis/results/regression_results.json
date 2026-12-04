@@ -46,7 +46,7 @@
       "interpretation": "Each 1-point sleep quality gain → +1.8 point improvement",
       "impact_category": "Strong positive predictor",
       "statistical_significance": "p < 0.001",
-      "note": "8.6x greater impact than sleep duration"
+      "note": "About 13x the standardized effect of sleep duration (1.195 vs 0.090)"
     },
     "health_behavior_score": {
       "rank": 4,
