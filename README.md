@@ -107,7 +107,7 @@ This portfolio showcases my work in analytics automation, operational reporting,
 **Solution:** Comprehensive data analysis using Python(Pandas, Scikit-learn) and Power BI dashboards to visualize key operational metrics and trends.  
 
 **Impact:**
-- 🎯 Identified 37% of patients as high-risk for readmission
+- 🎯 Flagged 37% of test patients (73 of 197) as high-risk for readmission
 - 💰 Modeled ~$1.2M in projected annual savings (readmission reduction + length of stay; scenario assumptions)
 - 📊 Revealed utilization patterns supporting data-driven capacity planning
 - ⚡ 5-page Power BI report for executive decision-making
