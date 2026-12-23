@@ -15,7 +15,7 @@ The script recomputes figures from the data in this repo, scans every README for
 | CMS Gaps in Care | 10,347 records; 85 practices; 271 provider locations; 34 measures; 12 patient groups; 64,631 patients needing gap closure; 5,979 records with gaps (57.8%); 4,368 with none (42.2%); average rate 61.3% (65.1% patient-weighted); top location 8.3% of gaps, top 5 22.4%, top 10 35.9%, top 20 54.2%; per-measure record counts and average rates |
 | SQL B2B | 4,050 orders; 351 accounts; 8,273 web events; $10.43M revenue; Standard 72.9% / Gloss 11.9% / Poster 15.2%; top 10 accounts $1.59M (15.3%); Northeast vs Midwest +164%; Dec 2013 $177K to Dec 2016 $916K (+417%); Dec 2016 +72% vs Nov 2016, 3.4x Dec 2015; largest MoM +103.9% / -30.7%; direct traffic 62.2% of events; mean 0.5-day lag from first web event to first order; median 2 web events before first order; region shares 34.5 / 28.7 / 23.7 / 13.1%; rep revenue correlates with order count (r 0.91) more than average order value (r 0.49) |
 | Digital Wellness | R² 0.856 (about 86% of variance); 5,000 participants; stress standardized beta -8.724; stress is 2.5x physical activity and 7x sleep quality (standardized) |
-| Hospital | 365 high-risk patients (37.1% of 985); 967 clean records; scenario arithmetic (each dollar figure below) |
+| Hospital | 73 of 197 test patients at 0.70+ readmission probability (37.1%), recomputed from `model_outputs.xlsx`; 32 encoded model features; scenario arithmetic (each dollar figure below) |
 
 ## Tier 2: Author-reported (cannot be reproduced from de-identified data)
 These come from the original KPN Health work. They are labeled *author-reported* in the README.
@@ -33,10 +33,10 @@ These come from the original KPN Health work. They are labeled *author-reported*
 | Readmission reduction | 75 prevented × $7,500 + $125K penalties | $687,500 |
 | Length of stay | ~130 bed-days × $4,000 | $520,000 |
 | **Headline total** | | **$1,207,500 (~$1.2M)** |
-| Cost management (excluded from headline) | 8-12% of $4.2M | $336K-$504K |
+| Cost management (excluded from headline) | 8-12% of an assumed $4.2M | $336K-$504K |
 | Staffing (excluded from headline) | illustrative | $150K |
 
-The "62% of costs from 3 conditions ($4.2M of $6.8M)" figure comes from the notebook output, but the raw dataset is not committed, so it is **not independently reproducible**. Commit the synthetic CSV to close this gap.
+The scenario inputs (4.2-day stay, $4.2M of spending, 75 prevented readmissions) are illustrative and do not come from the synthetic dataset, which averages about 38 days per stay.
 
 ## Tier 4: Removed or corrected
 | Was | Now | Why |
@@ -79,6 +79,11 @@ The "62% of costs from 3 conditions ($4.2M of $6.8M)" figure comes from the note
 | Wellness: sleep quality 8.6x sleep duration | ~13x (standardized) | 8.6x divided raw coefficients in different units |
 | Wellness: "mindfulness correlates with lower stress (β 0.022)" | Small direct effect on mental health | β 0.022 is mindfulness → mental health score |
 | Hospital: cost model "XGBoost, RMSE $1,189, R² 0.82, MAPE 12.4%"; satisfaction "MAE 0.31, R² 0.68"; SHAP drivers | Notebook outputs (R² ≈ 1.0, synthetic) and RF importances | Numbers did not appear in modeling.ipynb |
+| Hospital: XGBoost, SHAP, tuned hyperparameters (200/15/20), cross-validation, VIF selection, 17 features, hypothesis tests, saved .pkl models | scikit-learn defaults, 32 encoded features; the rest listed as next steps | Not in any notebook |
+| Hospital: 23 raw features, 18 records removed, 12 derived features | 10 original columns, none missing; 3 derived groupings | Did not match the notebook output |
+| Hospital: 365 high-risk patients of 985 | 73 of 197 test patients | Only the test set was scored; 365 was 37.1% scaled up to all patients |
+| Hospital: "Cardiac Arrest, Pneumonia, Sepsis = 62% of costs ($4.2M of $6.8M)" | Highest average cost by condition | Those conditions are not in the dataset, and the figure is not in any notebook |
+| Hospital: cardiac 42% vs 18% readmission; LOS 2.1-6.8 days; satisfaction 3.8 vs 4.5; wait-time and communication drivers; bias testing | Notebook charts and importances | Not in any notebook; several of these fields are not in the data |
 | Hospital: 70/30 split, 690 training patients | 80/20, 788 / 197 | `test_size=0.2` in the notebook |
 | Hospital: RMSE values in KPI/JSON files | sqrt of notebook value | Notebook prints MSE under the label RMSE |
 | Hospital JSON: "15 freed beds", "12% overtime reduction", total $1.2M | 130 bed-days; illustrative; $1,207,500 | Matched README scenario table |

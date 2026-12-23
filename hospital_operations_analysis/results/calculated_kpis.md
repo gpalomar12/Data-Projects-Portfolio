@@ -8,17 +8,16 @@ All metrics sourced directly from notebook outputs (`modeling.ipynb`) and valida
 
 | Metric | Value |
 |--------|-------|
-| Total Patient Records | 985 |
-| Records Removed (incomplete) | 18 (1.8%) |
-| Clean Records | 967 |
-| Data Quality Rate | 98.2% |
-| High-Risk Patients | 365 (37.1%) |
+| Total Patient Records | 984 |
+| Original Columns | 10 |
+| Missing Values (original columns) | 0 |
+| High-Risk Patients (test set, probability >= 0.70) | 73 of 197 (37.1%) |
 
 ---
 
 ## 🤖 Readmission Prediction Model
 
-**Algorithm:** Random Forest Classifier | **Split:** 80/20 (`test_size=0.2`) | **Features:** 17
+**Algorithm:** Random Forest Classifier | **Split:** 80/20 (`test_size=0.2`) | **Features:** 32 (after one-hot encoding) | **Settings:** scikit-learn defaults
 
 > ⚠️ This dataset is synthetic with deterministic readmission patterns, producing perfect classification scores. Expected AUC in production: 0.70–0.85.
 
@@ -93,7 +92,7 @@ All metrics sourced directly from notebook outputs (`modeling.ipynb`) and valida
 | Readmission Reduction (75 prevented × $7,500 = $562,500, plus $125,000 CMS penalties) | $687,500 | Yes |
 | Length of Stay Optimization (~130 bed-days × $4,000) | $520,000 | Yes |
 | **Headline total** | **$1,207,500 (~$1.2M)** | |
-| Targeted Cost Management (8-12% on top 3 conditions; $400K conservative) | $336,000-$504,000 | No |
+| Targeted Cost Management (8-12% of an assumed $4.2M; $400K conservative) | $336,000-$504,000 | No |
 | Resource & Staffing Optimization (illustrative) | $150,000 | No |
 | Four-initiative total | ~$1.76M | No |
 
@@ -104,9 +103,7 @@ All metrics sourced directly from notebook outputs (`modeling.ipynb`) and valida
 
 | Claim | Calculation | Result |
 |-------|-------------|--------|
-| 37% high-risk | 365 ÷ 985 | 37.06% ✓ |
-| 62% of costs from 3 conditions | $4.2M ÷ $6.8M | 61.8% (arithmetic ✓; inputs come from the notebook, raw data not committed) |
-| Cardiac 2.3x readmission rate | 42% ÷ 18% | 2.33x ✓ |
+| 37% high-risk | 73 ÷ 197 test patients | 37.06% ✓ |
 
 ---
 

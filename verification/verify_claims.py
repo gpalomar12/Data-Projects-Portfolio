@@ -110,9 +110,13 @@ check("CMS", "total denominator", int(cms["Denominator"].sum()), 517997)
 # ------------------------------------------------------------------ Hospital (scenario arithmetic + published model outputs)
 hp = json.loads(read("hospital_operations_analysis/results/model_performance.json"))
 rs = hp["readmission_prediction_model"]["risk_segmentation"]
-check("Hospital", "high-risk patients", rs["high_risk_count"], 365)
-check("Hospital", "high-risk % of patients", round(rs["high_risk_count"] / rs["total_patients"] * 100, 1), 37.1, 0.05)
-check("Hospital", "clean records after removing 18", 985 - 18, 967)
+mo_x = ROOT / "hospital_operations_analysis/data/outputs/model_outputs.xlsx"
+pred = pd.read_excel(mo_x, sheet_name="Predictions")
+high = int((pred["readmission_prob"] >= 0.70).sum())
+check("Hospital", "test patients scored", len(pred), rs["total_patients"])
+check("Hospital", "high-risk test patients (prob >= 0.70)", high, rs["high_risk_count"])
+check("Hospital", "high-risk % of test patients", round(high / len(pred) * 100, 1), 37.1, 0.05)
+check("Hospital", "readmission model features", len(pd.read_excel(mo_x, sheet_name="Readmission Importance")), hp["readmission_prediction_model"]["features"])
 check("Hospital", "readmission savings: 75 x $7,500", 75 * 7500, 562500)
 check("Hospital", "readmission total incl. $125K penalties", 75 * 7500 + 125000, 687500)
 check("Hospital", "LOS value: 130 bed-days x $4,000", 130 * 4000, 520000)
@@ -142,7 +146,8 @@ STALE = ["200 → 8", "200 to 8 hours", "98% time reduction", "3+ weeks to 4 hou
          "98.7%", "517,853", "Cervical", "Aspirin", "COPD",
          "86% accuracy", "8.7x standardized", "8.6x greater", "Longer mindfulness sessions correlate with lower stress",
          "XGBoost Regressor", "$1,189", "R²: 0.68", "MAE 0.31", "70/30", "690 patients", "Previous readmissions (0.31)",
-         "Communication quality (0.35)", "01_data_cleaning", "15 freed beds"]
+         "Communication quality (0.35)", "01_data_cleaning", "15 freed beds",
+         "n_estimators", "VIF", "365 high-risk", "365 patients", "Cardiac Arrest", "Sepsis", "62% of", "$6.8M", "xgboost==", "SHAP values", "src/main.py"]
 docs = [p for p in ROOT.rglob("*.md") if p.name != "VERIFICATION.md" and ".git" not in p.parts]
 for phrase in STALE:
     hits = [str(p.relative_to(ROOT)) for p in docs if phrase.lower() in p.read_text(encoding="utf-8", errors="ignore").lower()]
